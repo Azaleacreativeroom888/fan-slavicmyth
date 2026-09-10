@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>氷雪の森 ― スラブ神話ファンサイト</title>
+<meta name="description" content="スラブ神話を学びながら描く、個人のイラスト・漫画アーカイブ「ЗАПОВЕДНЫЙ ЛЕС（禁足の森）」">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky: #a1b4cc;
+    --sky-deep: #7c93b3;
+    --navy: #232f47;
+    --navy-deep: #161f33;
+    --wood: #4a3222;
+    --wood-light:#6b4a30;
+    --ember: #a13a2e;
+    --gold: #c9a227;
+    --gold-light:#e2c866;
+    --frost: #eef3f8;
+    --ink: #1f2733;
+
+    --font-display: 'Yeseva One', serif;
+    --font-body: 'PT Serif', Georgia, serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--sky);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+
+  img,svg{ display:block; max-width:100%; }
+
+  /* ---------- 雪 ---------- */
+  #snow{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  /* ---------- ヘッダー / ヒーロー ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 55%, var(--sky) 100%);
+    overflow:hidden;
+  }
+
+  .icicle-trim{
+    position:relative;
+    height:30px;
+    background:var(--navy-deep);
+    clip-path:polygon(
+      0% 0%,100% 0%,100% 40%,
+      95% 100%,90% 40%,85% 100%,80% 40%,75% 100%,
+      70% 40%,65% 100%,60% 40%,55% 100%,
+      50% 40%,45% 100%,40% 40%,35% 100%,
+      30% 40%,25% 100%,20% 40%,15% 100%,
+      10% 40%,5% 100%,0% 40%
+    );
+    z-index:2;
+  }
+  .icicle-trim.top{ order:1; }
+
+  .site-nav{
+    position:relative;
+    z-index:3;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    padding:1.4rem clamp(1.2rem,4vw,3rem) 0;
+  }
+  .site-nav .brand{
+    font-family:var(--font-display);
+    font-size:1.05rem;
+    letter-spacing:.04em;
+    color:var(--navy-deep);
+    opacity:.85;
+    text-decoration:none;
+  }
+  .site-nav ul{
+    list-style:none;
+    display:flex;
+    gap:1.6rem;
+    margin:0;
+    padding:0;
+  }
+  .site-nav a.navlink{
+    text-decoration:none;
+    color:var(--navy-deep);
+    font-size:.98rem;
+    letter-spacing:.03em;
+    padding:.2rem 0;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .site-nav a.navlink:hover,
+  .site-nav a.navlink[aria-current="page"]{
+    border-color:var(--ember);
+    color:var(--ember);
+  }
+
+  .hero-body{
+    position:relative;
+    z-index:3;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem 1.5rem 4rem;
+  }
+  .hero-kicker{
+    font-family:var(--font-display);
+    font-size:clamp(.85rem,1.4vw,1rem);
+    letter-spacing:.18em;
+    color:var(--navy-deep);
+    opacity:.75;
+    margin:0 0 .8rem;
+  }
+  .hero-title{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:clamp(2.6rem,8vw,5rem);
+    color:var(--navy-deep);
+    margin:0;
+    line-height:1.05;
+    text-shadow:0 2px 0 rgba(255,255,255,.25);
+    opacity:0;
+    animation:rise 1.1s ease .15s forwards;
+  }
+  .hero-sub-cyr{
+    font-family:var(--font-body);
+    font-style:italic;
+    font-size:clamp(1rem,2vw,1.25rem);
+    color:var(--navy);
+    margin:.6rem 0 1.6rem;
+    opacity:0;
+    animation:rise 1.1s ease .4s forwards;
+  }
+  .hero-tagline{
+    max-width:32em;
+    font-size:clamp(1.02rem,1.6vw,1.18rem);
+    color:var(--ink);
+    opacity:0;
+    animation:rise 1.1s ease .65s forwards;
+  }
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-title,.hero-sub-cyr,.hero-tagline{ animation:none; opacity:1; }
+  }
+
+  /* ---------- 区切り(菱形文様) ---------- */
+  .rhombus-divider{
+    height:18px;
+    background-color:var(--ember);
+    background-image:
+      linear-gradient(45deg, var(--gold) 25%, transparent 25%, transparent 75%, var(--gold) 75%),
+      linear-gradient(-45deg, var(--gold) 25%, transparent 25%, transparent 75%, var(--gold) 75%);
+    background-size:18px 18px;
+    background-position:0 0, 9px 9px;
+  }
+
+  main{ position:relative; z-index:2; }
+
+  section{
+    padding:clamp(3rem,7vw,5.5rem) clamp(1.2rem,5vw,3rem);
+  }
+
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto clamp(2rem,5vw,3rem);
+  }
+  .section-head .cyr{
+    display:block;
+    font-style:italic;
+    font-size:.95rem;
+    color:var(--navy);
+    opacity:.7;
+    margin-bottom:.3rem;
+  }
+  .section-head h2{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:clamp(1.7rem,4vw,2.3rem);
+    color:var(--navy-deep);
+    margin:0;
+  }
+
+  /* ---------- 紹介文カード ---------- */
+  .intro-card{
+    max-width:660px;
+    margin:0 auto;
+    background:var(--frost);
+    border-left:6px solid var(--wood);
+    border-radius:2px 14px 14px 2px;
+    padding:clamp(1.6rem,4vw,2.4rem) clamp(1.8rem,4vw,2.6rem);
+    box-shadow:0 18px 40px -22px rgba(22,31,51,.55);
+  }
+  .intro-card p{ margin:0 0 1rem; }
+  .intro-card p:last-child{ margin-bottom:0; }
+
+  /* ---------- 神々グリッド ---------- */
+  .pantheon-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:1.6rem;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .deity-card{
+    background:var(--navy-deep);
+    color:var(--frost);
+    padding:1.6rem 1.5rem 1.8rem;
+    border-radius:6px;
+    box-shadow:
+      0 0 0 1px var(--gold),
+      0 0 0 5px var(--navy-deep),
+      0 0 0 6px var(--gold);
+    text-align:center;
+  }
+  .deity-card .icon{
+    width:42px;height:42px;
+    margin:0 auto 1rem;
+  }
+  .deity-card h3{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:1.05rem;
+    margin:0 0 .15rem;
+    color:var(--gold-light);
+  }
+  .deity-card .cyr-name{
+    display:block;
+    font-style:italic;
+    font-size:.85rem;
+    opacity:.65;
+    margin-bottom:.9rem;
+  }
+  .deity-card p{
+    font-size:.94rem;
+    line-height:1.75;
+    margin:0;
+    opacity:.92;
+  }
+
+  /* ---------- 探索タイル ---------- */
+  .explore-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:1.6rem;
+    max-width:1000px;
+    margin:0 auto;
+  }
+  .explore-tile{
+    display:block;
+    text-decoration:none;
+    color:var(--frost);
+    background:var(--wood);
+    border:1px solid var(--gold);
+    padding:1.8rem 1.6rem;
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+    transition:background .2s ease, transform .2s ease;
+  }
+  .explore-tile:hover{
+    background:var(--wood-light);
+    transform:translateY(-3px);
+  }
+  .explore-tile h3{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:1.15rem;
+    margin:0 0 .6rem;
+    color:var(--gold-light);
+  }
+  .explore-tile p{
+    margin:0;
+    font-size:.92rem;
+    opacity:.9;
+  }
+
+  /* ---------- フッター ---------- */
+  footer{
+    position:relative;
+    z-index:2;
+    background:var(--navy-deep);
+    color:var(--frost);
+    padding:clamp(2.5rem,6vw,4rem) clamp(1.2rem,5vw,3rem) 2.5rem;
+  }
+  footer .footer-inner{
+    max-width:640px;
+    margin:0 auto;
+  }
+  footer h2{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:1.5rem;
+    color:var(--gold-light);
+    text-align:center;
+    margin:0 0 1.6rem;
+  }
+  .contact-form{
+    display:grid;
+    gap:.9rem;
+  }
+  .contact-form label{
+    font-size:.85rem;
+    opacity:.8;
+    display:block;
+    margin-bottom:.3rem;
+  }
+  .contact-form input,
+  .contact-form textarea{
+    width:100%;
+    background:rgba(238,243,248,.06);
+    border:1px solid rgba(238,243,248,.3);
+    color:var(--frost);
+    font-family:var(--font-body);
+    font-size:.95rem;
+    padding:.65rem .8rem;
+    border-radius:3px;
+  }
+  .contact-form textarea{ min-height:110px; resize:vertical; }
+  .contact-form button{
+    justify-self:start;
+    margin-top:.4rem;
+    background:var(--ember);
+    color:var(--frost);
+    border:none;
+    padding:.75rem 2rem;
+    font-family:var(--font-body);
+    font-size:.95rem;
+    cursor:pointer;
+    border-radius:3px;
+    transition:background .2s ease;
+  }
+  .contact-form button:hover{ background:#c14b3c; }
+
+  .footer-notice{
+    margin-top:2.6rem;
+    padding-top:1.6rem;
+    border-top:1px solid rgba(238,243,248,.18);
+    font-size:.82rem;
+    line-height:1.8;
+    opacity:.75;
+    text-align:center;
+  }
+  .footer-hub{
+    margin-top:1rem;
+    text-align:center;
+    font-size:.88rem;
+  }
+  .footer-hub a{
+    text-decoration:none;
+    color:var(--gold-light);
+    border-bottom:1px solid rgba(226,200,102,.5);
+  }
+  .footer-copy{
+    margin-top:1.4rem;
+    text-align:center;
+    font-size:.78rem;
+    opacity:.55;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="icicle-trim top"></div>
+
+  <nav class="site-nav">
+    <a class="brand" href="index.html">Заповедный лес</a>
+    <ul>
+      <li><a class="navlink" href="index.html" aria-current="page">トップ</a></li>
+      <li><a class="navlink" href="blog.html">学習日記</a></li>
+      <li><a class="navlink" href="gallery.html">ギャラリー</a></li>
+      <li><a class="navlink" href="about.html">このサイトについて</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-body">
+    <p class="hero-kicker">СЛАВЯНСКАЯ МИФОЛОГИЯ</p>
+    <h1 class="hero-title">ЗАПОВЕДНЫЙ ЛЕС</h1>
+    <p class="hero-sub-cyr">Мир славянских мифов</p>
+    <p class="hero-tagline">氷と雪に閉ざされた森の奥から、スラブ神話の世界を少しずつ読み解いていく学習と創作の記録です。</p>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="intro-card">
+      <p>このサイトは、スラブ神話について学びながら、その世界観をイラストや漫画で描き起こしていく個人的な記録です。雷神ペルーンや冥府の神ヴェレス、大地の女神モコシ、そして森の奥に潜むバーバ・ヤガーまで――凍てついた森と草原に息づく神々や精霊たちの物語を、資料を読みながら少しずつ辿っています。</p>
+      <p>学んだことは「学習日記」に日付ごとに残し、そこから生まれたイラストや漫画は「ギャラリー」にまとめていく予定です。</p>
+    </div>
+  </section>
+
+  <div class="rhombus-divider"></div>
+
+  <section class="pantheon">
+    <div class="section-head">
+      <span class="cyr">Боги и духи</span>
+      <h2>神々と精霊たち</h2>
+    </div>
+
+    <div class="pantheon-grid">
+
+      <div class="deity-card">
+        <svg class="icon" viewBox="0 0 40 40"><path d="M22 3 L10 22 H18 L15 37 L31 16 H22 L25 3 Z" fill="#c9a227"/></svg>
+        <h3>ペルーン</h3>
+        <span class="cyr-name">Перун</span>
+        <p>雷と戦を司る、スラブ神話の主神。天空から雷霆を放つ姿で描かれ、樫の木を依り代とする。</p>
+      </div>
+
+      <div class="deity-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="#c9a227" stroke-width="2.2"><path d="M6 30c0-11 4-19 14-19s14 8 14 19"/><circle cx="20" cy="16" r="3" fill="#c9a227" stroke="none"/></svg>
+        <h3>ヴェレス</h3>
+        <span class="cyr-name">Велес</span>
+        <p>家畜と冥府、魔術を司る神。ペルーンとは宿命的な対立関係にあり、蛇や竜の姿で語られることも多い。</p>
+      </div>
+
+      <div class="deity-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="#c9a227" stroke-width="2.2"><line x1="20" y1="4" x2="20" y2="36"/><line x1="20" y1="12" x2="12" y2="6"/><line x1="20" y1="12" x2="28" y2="6"/><line x1="20" y1="20" x2="11" y2="15"/><line x1="20" y1="20" x2="29" y2="15"/></svg>
+        <h3>モコシ</h3>
+        <span class="cyr-name">Мокошь</span>
+        <p>大地と豊穣、機織りを司る唯一の女神。羊毛を紡ぐ姿で、家庭や運命と結び付けられている。</p>
+      </div>
+
+      <div class="deity-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="#c9a227" stroke-width="2"><line x1="20" y1="4" x2="20" y2="36"/><line x1="6" y1="20" x2="34" y2="20"/><line x1="10" y1="10" x2="30" y2="30"/><line x1="30" y1="10" x2="10" y2="30"/></svg>
+        <h3>モロースコ</h3>
+        <span class="cyr-name">Морозко</span>
+        <p>厳寒の化身とされる霜の精。民話では旅人や娘の心根を試し、その優しさに応じて富をもたらすという。</p>
+      </div>
+
+      <div class="deity-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="#c9a227" stroke-width="2.2"><path d="M11 26 L20 13 L29 26 Z"/><line x1="14" y1="26" x2="14" y2="34"/><line x1="26" y1="26" x2="26" y2="34"/></svg>
+        <h3>バーバ・ヤガー</h3>
+        <span class="cyr-name">Баба-Яга</span>
+        <p>鶏の足の上に立つ小屋に住む、森の奥の魔女。恐ろしい存在でありながら、時に旅人を導く案内役にもなる。</p>
+      </div>
+
+      <div class="deity-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="#c9a227" stroke-width="2"><path d="M8 24c4-10 10-16 12-18 2 2 8 8 12 18-4-2-8-3-12-3s-8 1-12 3z"/><path d="M20 6c1 4 1 8 0 12"/></svg>
+        <h3>ジャール・プティーツァ</h3>
+        <span class="cyr-name">Жар-птица</span>
+        <p>黄金色に輝く羽を持つ伝説の鳥、火の鳥。その一枚の羽根を求めて、多くの物語で主人公が旅立つ。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="rhombus-divider"></div>
+
+  <section class="explore">
+    <div class="section-head">
+      <span class="cyr">По следам сказаний</span>
+      <h2>森を歩く</h2>
+    </div>
+    <div class="explore-grid">
+      <a class="explore-tile" href="blog.html">
+        <h3>学習日記</h3>
+        <p>スラブ神話を学んだ記録を、日付ごとに残していきます。</p>
+      </a>
+      <a class="explore-tile" href="gallery.html">
+        <h3>ギャラリー</h3>
+        <p>神話をモチーフにした漫画やイラストを展示します。</p>
+      </a>
+      <a class="explore-tile" href="about.html">
+        <h3>このサイトについて</h3>
+        <p>サイトと管理人についての紹介です。</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="rhombus-divider" style="margin:-2.5rem -3rem 2.4rem;"></div>
+  <div class="footer-inner">
+    <h2>森からの便り</h2>
+    <form class="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+      <div>
+        <label for="name">お名前</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div>
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div>
+        <label for="message">メッセージ</label>
+        <textarea id="message" name="message" required></textarea>
+      </div>
+      <button type="submit">送る</button>
+    </form>
+
+    <p class="footer-notice">当サイトに掲載する文章・イラスト・漫画の、生成AIの学習データとしての使用を禁じます。</p>
+    <p class="footer-hub"><a href="../index.html">▶ Azalea Creative Room へ戻る</a></p>
+    <p class="footer-copy">© 2026 Заповедный лес ／ 氷雪の森</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var canvas = document.getElementById('snow');
+  var ctx = canvas.getContext('2d');
+  var flakes = [];
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function makeFlake(){
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.6 + 0.6,
+      speed: Math.random() * 0.9 + 0.3,
+      drift: Math.random() * 1.2 - 0.6,
+      phase: Math.random() * Math.PI * 2,
+      opacity: Math.random() * 0.5 + 0.35
+    };
+  }
+
+  var count = Math.min(140, Math.floor((window.innerWidth * window.innerHeight) / 9000));
+  for (var i = 0; i < count; i++) flakes.push(makeFlake());
+
+  function draw(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.opacity + ')';
+      ctx.fill();
+    }
+  }
+
+  function step(){
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.phase += 0.01;
+      f.y += f.speed;
+      f.x += f.drift + Math.sin(f.phase) * 0.4;
+      if (f.y > canvas.height + 5) {
+        f.y = -5;
+        f.x = Math.random() * canvas.width;
+      }
+      if (f.x > canvas.width + 5) f.x = -5;
+      if (f.x < -5) f.x = canvas.width + 5;
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  if (reduceMotion) {
+    draw();
+  } else {
+    step();
+  }
+})();
+</script>
+
+</body>
+</html>
