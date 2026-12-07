@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ギャラリー ― 氷雪の森</title>
+<meta name="description" content="スラブ神話をモチーフにした漫画・イラストのギャラリー">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky: #a1b4cc;
+    --sky-deep: #7c93b3;
+    --navy: #232f47;
+    --navy-deep: #161f33;
+    --wood: #4a3222;
+    --wood-light:#6b4a30;
+    --ember: #a13a2e;
+    --gold: #c9a227;
+    --gold-light:#e2c866;
+    --frost: #eef3f8;
+    --ink: #1f2733;
+
+    --font-display: 'Yeseva One', serif;
+    --font-body: 'PT Serif', Georgia, serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--sky);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+  img,svg{ display:block; max-width:100%; }
+
+  /* ---------- 雪 ---------- */
+  #snow{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  /* ---------- ページヘッダー ---------- */
+  .page-header{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    background:linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 100%);
+    overflow:hidden;
+  }
+
+  .icicle-trim{
+    position:relative;
+    height:26px;
+    background:var(--navy-deep);
+    clip-path:polygon(
+      0% 0%,100% 0%,100% 40%,
+      95% 100%,90% 40%,85% 100%,80% 40%,75% 100%,
+      70% 40%,65% 100%,60% 40%,55% 100%,
+      50% 40%,45% 100%,40% 40%,35% 100%,
+      30% 40%,25% 100%,20% 40%,15% 100%,
+      10% 40%,5% 100%,0% 40%
+    );
+    z-index:2;
+  }
+
+  .site-nav{
+    position:relative;
+    z-index:3;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    padding:1.4rem clamp(1.2rem,4vw,3rem) 0;
+  }
+  .site-nav .brand{
+    font-family:var(--font-display);
+    font-size:1.05rem;
+    letter-spacing:.04em;
+    color:var(--navy-deep);
+    opacity:.85;
+    text-decoration:none;
+  }
+  .site-nav ul{
+    list-style:none;
+    display:flex;
+    gap:1.6rem;
+    margin:0;
+    padding:0;
+  }
+  .site-nav a.navlink{
+    text-decoration:none;
+    color:var(--navy-deep);
+    font-size:.98rem;
+    letter-spacing:.03em;
+    padding:.2rem 0;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .site-nav a.navlink:hover,
+  .site-nav a.navlink[aria-current="page"]{
+    border-color:var(--ember);
+    color:var(--ember);
+  }
+
+  .page-header-body{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    padding:3rem 1.5rem 3.4rem;
+  }
+  .page-kicker{
+    font-style:italic;
+    font-size:.95rem;
+    color:var(--navy);
+    opacity:.75;
+    margin:0 0 .5rem;
+  }
+  .page-title{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:clamp(2rem,5vw,3rem);
+    color:var(--navy-deep);
+    margin:0 0 .8rem;
+  }
+  .page-lead{
+    max-width:34em;
+    margin:0 auto;
+    font-size:1.02rem;
+  }
+
+  /* ---------- 区切り(菱形文様) ---------- */
+  .rhombus-divider{
+    height:18px;
+    background-color:var(--ember);
+    background-image:
+      linear-gradient(45deg, var(--gold) 25%, transparent 25%, transparent 75%, var(--gold) 75%),
+      linear-gradient(-45deg, var(--gold) 25%, transparent 25%, transparent 75%, var(--gold) 75%);
+    background-size:18px 18px;
+    background-position:0 0, 9px 9px;
+  }
+
+  main{ position:relative; z-index:2; }
+
+  /* ---------- フィルター ---------- */
+  .filters{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:.8rem;
+    padding:clamp(2.2rem,5vw,3rem) 1.2rem 0;
+  }
+  .filters button{
+    font-family:var(--font-body);
+    font-size:.95rem;
+    color:var(--navy-deep);
+    background:transparent;
+    border:1px solid var(--navy);
+    padding:.45rem 1.4rem;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .filters button:hover{ border-color:var(--ember); color:var(--ember); }
+  .filters button[aria-pressed="true"]{
+    background:var(--navy-deep);
+    border-color:var(--navy-deep);
+    color:var(--gold-light);
+  }
+
+  /* ---------- ギャラリーグリッド ---------- */
+  .gallery-grid{
+    max-width:1100px;
+    margin:0 auto;
+    padding:clamp(2rem,5vw,3rem) clamp(1.2rem,4vw,2rem) 5rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px,1fr));
+    gap:2.2rem 1.8rem;
+    align-items:start;
+  }
+
+  .plate{
+    margin:0;
+  }
+  .plate[hidden]{ display:none; }
+
+  /* 聖像画(イコン)の額縁風 */
+  .plate-frame{
+    background:var(--navy-deep);
+    padding:10px;
+    border-radius:4px;
+    box-shadow:
+      0 0 0 1px var(--gold),
+      0 0 0 5px var(--navy-deep),
+      0 0 0 6px var(--gold),
+      0 18px 30px -14px rgba(22,31,51,.6);
+  }
+  .plate-art{
+    position:relative;
+    width:100%;
+    background:var(--frost);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .plate-art.manga{ aspect-ratio:3 / 4; }
+  .plate-art.illust{ aspect-ratio:1 / 1; }
+
+  /* 画像を入れるときは <img> をそのまま置けばOK */
+  .plate-art img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* 画像が入るまでのプレースホルダー */
+  .placeholder{
+    text-align:center;
+    color:var(--navy);
+    font-size:.85rem;
+    opacity:.6;
+    padding:1rem;
+  }
+  .placeholder svg{
+    width:34px;height:34px;
+    margin:0 auto .5rem;
+    stroke:var(--navy);
+    fill:none;
+    stroke-width:1.6;
+  }
+
+  .plate figcaption{
+    margin-top:1.3rem;
+    text-align:center;
+  }
+  .plate .tag{
+    display:inline-block;
+    font-size:.74rem;
+    color:var(--frost);
+    background:var(--ember);
+    padding:.05rem .7rem;
+    border-radius:2px;
+    margin-bottom:.35rem;
+  }
+  .plate .tag.illust-tag{ background:var(--navy); }
+  .plate .title{
+    display:block;
+    font-family:var(--font-display);
+    font-size:1.02rem;
+    color:var(--navy-deep);
+    line-height:1.5;
+  }
+  .plate .date{
+    display:block;
+    font-size:.8rem;
+    color:var(--navy);
+    opacity:.65;
+  }
+
+  /* ---------- フッター ---------- */
+  footer{
+    position:relative;
+    z-index:2;
+    background:var(--navy-deep);
+    color:var(--frost);
+    padding:clamp(2.5rem,6vw,4rem) clamp(1.2rem,5vw,3rem) 2.5rem;
+  }
+  footer .footer-inner{
+    max-width:640px;
+    margin:0 auto;
+  }
+  footer h2{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:1.5rem;
+    color:var(--gold-light);
+    text-align:center;
+    margin:0 0 1.6rem;
+  }
+  .contact-form{
+    display:grid;
+    gap:.9rem;
+  }
+  .contact-form label{
+    font-size:.85rem;
+    opacity:.8;
+    display:block;
+    margin-bottom:.3rem;
+  }
+  .contact-form input,
+  .contact-form textarea{
+    width:100%;
+    background:rgba(238,243,248,.06);
+    border:1px solid rgba(238,243,248,.3);
+    color:var(--frost);
+    font-family:var(--font-body);
+    font-size:.95rem;
+    padding:.65rem .8rem;
+    border-radius:3px;
+  }
+  .contact-form textarea{ min-height:110px; resize:vertical; }
+  .contact-form button{
+    justify-self:start;
+    margin-top:.4rem;
+    background:var(--ember);
+    color:var(--frost);
+    border:none;
+    padding:.75rem 2rem;
+    font-family:var(--font-body);
+    font-size:.95rem;
+    cursor:pointer;
+    border-radius:3px;
+    transition:background .2s ease;
+  }
+  .contact-form button:hover{ background:#c14b3c; }
+
+  .footer-notice{
+    margin-top:2.6rem;
+    padding-top:1.6rem;
+    border-top:1px solid rgba(238,243,248,.18);
+    font-size:.82rem;
+    line-height:1.8;
+    opacity:.75;
+    text-align:center;
+  }
+  .footer-hub{
+    margin-top:1rem;
+    text-align:center;
+    font-size:.88rem;
+  }
+  .footer-hub a{
+    text-decoration:none;
+    color:var(--gold-light);
+    border-bottom:1px solid rgba(226,200,102,.5);
+  }
+  .footer-copy{
+    margin-top:1.4rem;
+    text-align:center;
+    font-size:.78rem;
+    opacity:.55;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="page-header">
+  <div class="icicle-trim"></div>
+
+  <nav class="site-nav">
+    <a class="brand" href="index.html">Заповедный лес</a>
+    <ul>
+      <li><a class="navlink" href="index.html">トップ</a></li>
+      <li><a class="navlink" href="blog.html">学習日記</a></li>
+      <li><a class="navlink" href="gallery.html" aria-current="page">ギャラリー</a></li>
+      <li><a class="navlink" href="about.html">このサイトについて</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header-body">
+    <p class="page-kicker">Галерея</p>
+    <h1 class="page-title">ギャラリー</h1>
+    <p class="page-lead">スラブ神話をモチーフに描いた漫画とイラストを展示しています。</p>
+  </div>
+</header>
+
+<main>
+  <div class="filters" role="group" aria-label="作品の絞り込み">
+    <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+    <button type="button" data-filter="manga" aria-pressed="false">漫画</button>
+    <button type="button" data-filter="illust" aria-pressed="false">イラスト</button>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!--
+      作品の追加方法:
+      <figure class="plate" data-type="manga"> ～ </figure> をコピーして、
+      .placeholder の部分を <img src="images/ファイル名.jpg" alt="作品の説明"> に置き換えてください。
+      data-type は manga か illust。.plate-art のクラスも同じ値にします。
+    -->
+
+    <figure class="plate" data-type="illust">
+      <div class="plate-frame">
+        <div class="plate-art illust">
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+            作品を準備中
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <span class="tag illust-tag">イラスト</span>
+        <span class="title">雷神ペルーン</span>
+        <span class="date">2026.09.07</span>
+      </figcaption>
+    </figure>
+
+    <figure class="plate" data-type="manga">
+      <div class="plate-frame">
+        <div class="plate-art manga">
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+            作品を準備中
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <span class="tag">漫画</span>
+        <span class="title">バーバ・ヤガーの小屋</span>
+        <span class="date">2026.09.05</span>
+      </figcaption>
+    </figure>
+
+    <figure class="plate" data-type="illust">
+      <div class="plate-frame">
+        <div class="plate-art illust">
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+            作品を準備中
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <span class="tag illust-tag">イラスト</span>
+        <span class="title">火の鳥</span>
+        <span class="date">2026.09.02</span>
+      </figcaption>
+    </figure>
+
+    <figure class="plate" data-type="manga">
+      <div class="plate-frame">
+        <div class="plate-art manga">
+          <div class="placeholder">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>
+            作品を準備中
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <span class="tag">漫画</span>
+        <span class="title">モロースコと二人の娘</span>
+        <span class="date">2026.08.28</span>
+      </figcaption>
+    </figure>
+
+  </div>
+</main>
+
+<footer>
+  <div class="rhombus-divider" style="margin:-2.5rem -3rem 2.4rem;"></div>
+  <div class="footer-inner">
+    <h2>森からの便り</h2>
+    <form class="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+      <div>
+        <label for="name">お名前</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div>
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div>
+        <label for="message">メッセージ</label>
+        <textarea id="message" name="message" required></textarea>
+      </div>
+      <button type="submit">送る</button>
+    </form>
+
+    <p class="footer-notice">当サイトに掲載する文章・イラスト・漫画の、生成AIの学習データとしての使用を禁じます。</p>
+    <p class="footer-hub"><a href="../index.html">▶ Azalea Creative Room へ戻る</a></p>
+    <p class="footer-copy">© 2026 Заповедный лес ／ 氷雪の森</p>
+  </div>
+</footer>
+
+<script>
+/* 絞り込み */
+(function(){
+  var buttons = document.querySelectorAll('.filters button');
+  var plates = document.querySelectorAll('.plate');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var filter = btn.getAttribute('data-filter');
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      plates.forEach(function(p){
+        p.hidden = !(filter === 'all' || p.getAttribute('data-type') === filter);
+      });
+    });
+  });
+})();
+
+/* 雪 */
+(function(){
+  var canvas = document.getElementById('snow');
+  var ctx = canvas.getContext('2d');
+  var flakes = [];
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function makeFlake(){
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.6 + 0.6,
+      speed: Math.random() * 0.9 + 0.3,
+      drift: Math.random() * 1.2 - 0.6,
+      phase: Math.random() * Math.PI * 2,
+      opacity: Math.random() * 0.5 + 0.35
+    };
+  }
+
+  var count = Math.min(140, Math.floor((window.innerWidth * window.innerHeight) / 9000));
+  for (var i = 0; i < count; i++) flakes.push(makeFlake());
+
+  function draw(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.opacity + ')';
+      ctx.fill();
+    }
+  }
+
+  function step(){
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.phase += 0.01;
+      f.y += f.speed;
+      f.x += f.drift + Math.sin(f.phase) * 0.4;
+      if (f.y > canvas.height + 5) {
+        f.y = -5;
+        f.x = Math.random() * canvas.width;
+      }
+      if (f.x > canvas.width + 5) f.x = -5;
+      if (f.x < -5) f.x = canvas.width + 5;
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  if (reduceMotion) {
+    draw();
+  } else {
+    step();
+  }
+})();
+</script>
+
+</body>
+</html>
